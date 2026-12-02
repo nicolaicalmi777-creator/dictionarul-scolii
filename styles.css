@@ -1,0 +1,416 @@
+:root {
+  --ink: #28261f;
+  --muted: #777164;
+  --paper: #fbf8f1;
+  --page: #fffdf7;
+  --line: #ddd4c3;
+  --gold: #9b6f32;
+  --red: #9d4d43;
+  --green: #55705a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(168, 137, 91, 0.08), transparent 25rem),
+    #f1ecdf;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(155, 111, 50, 0.18);
+  padding: 0 24px;
+}
+
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 21px;
+  font-style: italic;
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--ink);
+  color: #fff;
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.hero {
+  text-align: center;
+  padding: 68px 20px 48px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0 auto 32px;
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.03;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.search-box {
+  width: min(620px, 100%);
+  height: 58px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(77, 66, 44, 0.07);
+}
+
+.search-icon {
+  width: 58px;
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.search-box input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.search-box input::placeholder {
+  color: #aaa393;
+  font-style: italic;
+}
+
+.dictionary-layout {
+  display: block;
+  padding: 12px 24px 60px;
+}
+
+.book {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow:
+    0 18px 45px rgba(74, 63, 43, 0.10),
+    inset 10px 0 18px rgba(125, 103, 65, 0.03);
+  min-height: 420px;
+  position: relative;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(171, 155, 124, 0.14), transparent);
+  pointer-events: none;
+}
+
+.book-page {
+  padding: 44px 56px 56px;
+}
+
+.empty-state {
+  min-height: 320px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--ink);
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.word-entry {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 34px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(155, 111, 50, 0.16);
+  position: relative;
+}
+
+.word-entry:first-child {
+  padding-top: 0;
+}
+
+.word-entry:last-child {
+  border-bottom: 0;
+}
+
+.word-heading h2 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.word-heading span {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.definitions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: meanings;
+}
+
+.definitions li {
+  counter-increment: meanings;
+  line-height: 1.65;
+  margin: 0 0 8px;
+}
+
+.definitions li::before {
+  content: counter(meanings) ".";
+  color: var(--gold);
+  margin-right: 10px;
+  font-weight: 700;
+}
+
+.relations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.relations strong {
+  color: var(--green);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-right: 6px;
+}
+
+.relations .antonyms strong {
+  color: var(--red);
+}
+
+.word-actions {
+  position: absolute;
+  right: 0;
+  top: 28px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 160ms;
+}
+
+.word-entry:hover .word-actions,
+.word-actions:focus-within {
+  opacity: 1;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.icon-button:hover {
+  background: #efe9da;
+  color: var(--ink);
+}
+
+.word-dialog {
+  width: min(680px, calc(100% - 32px));
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(40, 38, 31, 0.28);
+}
+
+.word-dialog::backdrop {
+  background: rgba(38, 35, 28, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.word-dialog form {
+  padding: 30px;
+}
+
+.dialog-header,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-header {
+  margin-bottom: 24px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.field small {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  padding: 12px 13px;
+  outline: none;
+  resize: vertical;
+  font-weight: 400;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(155, 111, 50, 0.10);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: 68px;
+  }
+
+  .brand {
+    font-size: 0;
+  }
+
+  .brand-mark {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .dictionary-layout {
+    display: block;
+  }
+
+  .book::before {
+    display: none;
+  }
+
+  .book-page {
+    padding: 28px 24px;
+  }
+
+  .word-entry {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .word-actions {
+    top: 20px;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
