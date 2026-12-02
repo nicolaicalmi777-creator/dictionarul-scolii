@@ -1,145 +1,116 @@
-const STORAGE_KEY = "dictionar-cuvinte-v2";
+const STORAGE_KEY = "dictionar-cuvinte-v3";
+const MAX_IMAGE_SIZE = 250 * 1024;
 
 const seedWords = [
   {
-    id: "balabani",
-    word: "Bălăbăni",
-    definitions: ["Om prost, flecăritor sau lipsit de judecată; personaj ridicol."],
-    synonyms: ["tont", "neghiob", "netot"],
-    antonyms: ["înțelept", "priceput", "chibzuit"],
-  },
-  {
-    id: "bazdaganie",
-    word: "Bâzdâganie",
-    definitions: ["Mișcare stângace, afacere proastă ori încurcătură lipsită de seamă."],
-    synonyms: ["năzdrăvănie", "prostie", "încurcătură"],
-    antonyms: ["îndemânare", "chibzuință", "ordine"],
-  },
-  {
-    id: "fleandura",
-    word: "Fleandură",
-    definitions: ["Vorbe goale, fleacuri sau prostii spuse în grabă."],
-    synonyms: ["fleac", "babardeală", "vorbărie"],
-    antonyms: ["adevăr", "seriozitate", "temeinicie"],
-  },
-  {
-    id: "gagauta",
-    word: "Găgăuță",
-    definitions: ["Persoană bătrână și mică de statură ori cățeluș bătrân, prețuit într-o casă."],
-    synonyms: ["bătrână", "mămăligă", "pitică"],
-    antonyms: ["tânără", "puternică", "staturașă"],
-  },
-  {
-    id: "habauc",
-    word: "Hăbăuc",
-    definitions: ["Om prost, neîndemânatic și lipsit de experiență."],
-    synonyms: ["neghiob", "tont", "netot"],
-    antonyms: ["deștept", "îndemânatic", "deosebit"],
-  },
-  {
-    id: "imboldori",
-    word: "Îmboldori",
-    definitions: ["A fi plin de îmbold, a împinge, a stimula sau a îndemna pe cineva la acțiune."],
-    synonyms: ["stimula", "îndemna", "împinge"],
-    antonyms: ["descuraja", "potoli", "întârzia"],
-  },
-  {
-    id: "macaleandru",
-    word: "Măcăleandru",
-    definitions: ["Pasăre mică cântătoare, cunoscută mai ales prin sunetele fine și vioaie."],
-    synonyms: ["pănțăruș", "cântăreață", "pietruș"],
-    antonyms: ["pasăre tăcută", "pradă", "animal mut"],
-  },
-  {
-    id: "papagaliceste",
-    word: "Papagalicește",
-    definitions: ["În felul unui papagal: prin repetarea unor cuvinte fără înțelegere proprie."],
-    synonyms: ["mecanic", "repetitiv", "imitativ"],
-    antonyms: ["înțelept", "creativ", "cu gândire proprie"],
-  },
-  {
-    id: "sfarleaza",
-    word: "Sfârlează",
-    definitions: ["A învârti, a zăvorî sau a întoarce într-o mișcare repede și neîndemânatică."],
-    synonyms: ["învârti", "zvârli", "schimonosi"],
-    antonyms: ["opotoli", "stabili", "înțeleptori"],
-  },
-  {
-    id: "zapauceala",
-    word: "Zăpăuceală",
-    definitions: ["Stare de confuzie, agitație și pierdere a firului gândirii."],
-    synonyms: ["amăreleală", "încurcătură", "neorânduială"],
-    antonyms: ["liniște", "claritate", "ordine"],
-  },
-  {
-    id: "agiotaj",
-    word: "Agiotaj",
-    definitions: ["Speculație financiară vicleană, cu scopul de a obține profit rapid prin manipularea prețurilor."],
-    synonyms: ["speculație", "smecherie", "manipulare"],
-    antonyms: ["investiție echitabilă", "onestitate", "cinste"],
-  },
-  {
-    id: "beldie",
-    word: "Beldie",
-    definitions: ["Mâncare simplă de legume, mai ales ciorbă cu lobodă sau spanac."],
-    synonyms: ["mâncare", "ciorbă", "suppă"],
-    antonyms: ["desert", "dulceață", "gustare dulce"],
-  },
-  {
-    id: "carcotasi",
-    word: "Cârcotaș",
-    definitions: ["Om gălăgios care găsește defecte la toate și critică mereu."],
-    synonyms: ["nemulțumit", "certăreț", "pisălog"],
-    antonyms: ["înțelegător", "îngăduitor", "multumit"],
-  },
-  {
-    id: "dihanie",
-    word: "Dihanie",
-    definitions: ["Ființă urâtă, monstruoasă ori animal necivilizat și înfricoșător."],
-    synonyms: ["monstru", "bestie", "târâtoare"],
-    antonyms: ["înger", "ființă drăgălașă", "om blând"],
-  },
-  {
-    id: "galceava",
-    word: "Gâlceavă",
-    definitions: ["Ceartă, ceartă târzie sau dispută între oameni."],
-    synonyms: ["ceartă", "priveală", "neînțelegere"],
-    antonyms: ["pace", "armonie", "înțelegere"],
-  },
-  {
-    id: "hamesi",
-    word: "Hămesi",
-    definitions: ["A se agita, a se grăbi ori a se face de râs prin mișcări stângace."],
-    synonyms: ["agita", "năzui", "grăbi"],
-    antonyms: ["încetini", "potoli", "calma"],
-  },
-  {
-    id: "iele",
-    word: "Iele",
-    definitions: ["În folclor, ființe feminine supranaturale, frumoase și neprevăzute."],
-    synonyms: ["zâne", "uritoare", "sfetnice"],
-    antonyms: ["gândaci", "muritori", "păgâni"],
-  },
-  {
     id: "nazbatie",
-    word: "Năzbâtie",
-    definitions: ["Faptă amuzantă, păcătoasă sau spiritul de ștrengar dintre copii."],
-    synonyms: ["fărădelege", "poșimărie", "pățanie"],
-    antonyms: ["ascultare", "seriozitate", "cumsecădenie"],
+    word: "năzbâtie",
+    partOfSpeech: "substantiv feminin",
+    definition: "Faptă neastâmpărată sau poznașă, făcută de obicei în joacă.",
+    synonym: "poznă",
+    antonym: "cumințenie",
+    family: "năzbâtios",
+    sentence: "Copiii au pus la cale o năzbâtie amuzantă.",
+    illustration: "🤹",
   },
   {
-    id: "otreapa",
-    word: "Otreapă",
-    definitions: ["Om rușinos, nedrept și necivilizat ori ființă urâtă."],
-    synonyms: ["netot", "prostanac", "spurcat"],
-    antonyms: ["distins", "cumsecade", "nobil"],
+    id: "mireasma",
+    word: "mireasmă",
+    partOfSpeech: "substantiv feminin",
+    definition: "Miros plăcut și delicat, de flori, mâncare sau parfum.",
+    synonym: "parfum",
+    antonym: "duhoare",
+    family: "a mirosi",
+    sentence: "Mireasma florilor se simțea în toată grădina.",
+    illustration: "🌷",
   },
   {
-    id: "zazanie",
-    word: "Zăzanie",
-    definitions: ["Ceartă, învrăjbire, neînțelegere sau gând rău între oameni."],
-    synonyms: ["discordie", "gâlceavă", "vrăjmășie"],
-    antonyms: ["pace", "armonie", "bună înțelegere"],
+    id: "sovai",
+    word: "șovăi",
+    partOfSpeech: "verb",
+    definition: "A ezita sau a nu se hotărî; a acționa cu nesiguranță.",
+    synonym: "ezita",
+    antonym: "hotărî",
+    family: "șovăială",
+    sentence: "Nu mai șovăi: ai învățat și poți răspunde.",
+    illustration: "🤔",
+  },
+  {
+    id: "chibzui",
+    word: "chibzui",
+    partOfSpeech: "verb",
+    definition: "A gândi cu atenție înainte de a lua o hotărâre.",
+    synonym: "cugeta",
+    antonym: "a se pripi",
+    family: "chibzuință",
+    sentence: "Înainte să aleagă, Mara a chibzuit bine.",
+    illustration: "💭",
+  },
+  {
+    id: "zglobiu",
+    word: "zglobiu",
+    partOfSpeech: "adjectiv",
+    definition: "Plin de energie și veselie; jucăuș și vioi.",
+    synonym: "zburdalnic",
+    antonym: "liniștit",
+    family: "zglobime",
+    sentence: "Cățelușul zglobiu alerga prin curte.",
+    illustration: "🐕",
+  },
+  {
+    id: "poznas",
+    word: "poznaș",
+    partOfSpeech: "adjectiv (și substantiv)",
+    definition: "Care face pozne; ștrengar și pus pe glume.",
+    synonym: "ștrengar",
+    antonym: "cuminte",
+    family: "poznașie",
+    sentence: "Fratele meu poznaș ne face mereu să râdem.",
+    illustration: "😜",
+  },
+  {
+    id: "isprava",
+    word: "ispravă",
+    partOfSpeech: "substantiv feminin",
+    definition: "Faptă sau lucru dus la bun sfârșit, adesea vrednic de laudă.",
+    synonym: "realizare",
+    antonym: "eșec",
+    family: "a isprăvi",
+    sentence: "Ce ispravă frumoasă ați făcut împreună!",
+    illustration: "🏆",
+  },
+  {
+    id: "vazduh",
+    word: "văzduh",
+    partOfSpeech: "substantiv masculin",
+    definition: "Întinderea de aer și cer care pare să înconjoare Pământul.",
+    synonym: "cer",
+    antonym: "Nu are antonim direct; pământ (prin contrast).",
+    family: "Nu are un cuvânt derivat uzual.",
+    sentence: "Un zmeu colorat se înălța în văzduh.",
+    illustration: "🪁",
+  },
+  {
+    id: "voios",
+    word: "voios",
+    partOfSpeech: "adjectiv",
+    definition: "Vesel și bine dispus; plin de voie bună.",
+    synonym: "vesel",
+    antonym: "trist",
+    family: "voioșie",
+    sentence: "Grupul voios cânta pe drumul spre școală.",
+    illustration: "☀️",
+  },
+  {
+    id: "pricina",
+    word: "pricină",
+    partOfSpeech: "substantiv feminin",
+    definition: "Motivul sau cauza pentru care se întâmplă ceva.",
+    synonym: "cauză",
+    antonym: "Nu are antonim direct; efect (în legătura cauză–efect).",
+    family: "a pricinui",
+    sentence: "Am aflat pricina întârzierii autobuzului.",
+    illustration: "🔎",
   },
 ];
 
@@ -149,6 +120,7 @@ const wordList = document.querySelector("#word-list");
 const searchInput = document.querySelector("#search-input");
 const dialog = document.querySelector("#word-dialog");
 const form = document.querySelector("#word-form");
+const formError = document.querySelector("#form-error");
 
 function loadWords() {
   try {
@@ -176,36 +148,39 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
-function splitList(value) {
-  return value
-    .split(/[;,]/)
-    .map((item) => item.trim())
-    .filter(Boolean);
+function readImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result));
+    reader.addEventListener("error", () => reject(new Error("Imaginea nu a putut fi citită.")));
+    reader.readAsDataURL(file);
+  });
 }
 
-function splitDefinitions(value) {
-  return value
-    .split(";")
-    .map((item) => item.trim())
-    .filter(Boolean);
+function showError(message) {
+  formError.textContent = message;
+  formError.hidden = false;
 }
 
 function render() {
   const query = normalize(searchInput.value.trim());
 
-  let visible = words.filter((entry) => {
-    if (!query) return true;
+  const visible = words
+    .filter((entry) => {
+      if (!query) return true;
 
-    const searchable = [
-      entry.word,
-      ...entry.definitions,
-      ...entry.synonyms,
-      ...entry.antonyms,
-    ].map(normalize).join(" ");
-    return searchable.includes(query);
-  });
-
-  visible.sort((a, b) => normalize(a.word).localeCompare(normalize(b.word), "ro"));
+      const searchable = [
+        entry.word,
+        entry.partOfSpeech,
+        entry.definition,
+        entry.synonym,
+        entry.antonym,
+        entry.family,
+        entry.sentence,
+      ].map(normalize).join(" ");
+      return searchable.includes(query);
+    })
+    .sort((a, b) => normalize(a.word).localeCompare(normalize(b.word), "ro"));
 
   if (!visible.length) {
     wordList.innerHTML = `
@@ -219,22 +194,25 @@ function render() {
 
   wordList.innerHTML = visible.map((entry) => `
     <article class="word-entry" data-id="${escapeHtml(entry.id)}">
-      <header class="word-heading">
-        <h2>${escapeHtml(entry.word)}</h2>
-        <span>substantiv</span>
-      </header>
-      <div>
-        <ol class="definitions">
-          ${entry.definitions.map((definition) => `<li>${escapeHtml(definition)}</li>`).join("")}
-        </ol>
-        <div class="relations">
-          ${entry.synonyms.length ? `
-            <span><strong>Sinonime</strong>${entry.synonyms.map(escapeHtml).join(", ")}</span>
-          ` : ""}
-          ${entry.antonyms.length ? `
-            <span class="antonyms"><strong>Antonime</strong>${entry.antonyms.map(escapeHtml).join(", ")}</span>
-          ` : ""}
+      <div class="word-visual">
+        <header class="word-heading">
+          <h2>${escapeHtml(entry.word)}</h2>
+          <span>${escapeHtml(entry.partOfSpeech)}</span>
+        </header>
+        <div class="illustration" aria-label="Imagine sugestivă pentru ${escapeHtml(entry.word)}">
+          ${entry.image
+            ? `<img src="${escapeHtml(entry.image)}" alt="Imagine sugestivă pentru ${escapeHtml(entry.word)}" />`
+            : `<span aria-hidden="true">${escapeHtml(entry.illustration || "📖")}</span>`}
         </div>
+      </div>
+      <div class="word-details">
+        <p class="definition"><strong>Sens</strong>${escapeHtml(entry.definition)}</p>
+        <div class="relations">
+          <span><strong>Sinonim</strong>${escapeHtml(entry.synonym || "—")}</span>
+          <span class="antonyms"><strong>Antonim</strong>${escapeHtml(entry.antonym || "—")}</span>
+          <span><strong>Familie lexicală</strong>${escapeHtml(entry.family || "Nu este cunoscut")}</span>
+        </div>
+        <p class="example"><strong>Propoziție</strong><span>„${escapeHtml(entry.sentence)}”</span></p>
         <div class="word-actions">
           <button class="icon-button edit-button" type="button" aria-label="Editează ${escapeHtml(entry.word)}" title="Editează">✎</button>
           <button class="icon-button delete-button" type="button" aria-label="Șterge ${escapeHtml(entry.word)}" title="Șterge">×</button>
@@ -246,12 +224,16 @@ function render() {
 
 function openDialog(entry = null) {
   form.reset();
+  formError.hidden = true;
   document.querySelector("#word-id").value = entry?.id ?? "";
   document.querySelector("#dialog-title").textContent = entry ? "Editează cuvântul" : "Adaugă cuvânt";
   document.querySelector("#word-input").value = entry?.word ?? "";
-  document.querySelector("#definitions-input").value = entry?.definitions.join("; ") ?? "";
-  document.querySelector("#synonyms-input").value = entry?.synonyms.join(", ") ?? "";
-  document.querySelector("#antonyms-input").value = entry?.antonyms.join(", ") ?? "";
+  document.querySelector("#part-of-speech-input").value = entry?.partOfSpeech ?? "";
+  document.querySelector("#definition-input").value = entry?.definition ?? "";
+  document.querySelector("#synonym-input").value = entry?.synonym ?? "";
+  document.querySelector("#antonym-input").value = entry?.antonym ?? "";
+  document.querySelector("#family-input").value = entry?.family ?? "";
+  document.querySelector("#sentence-input").value = entry?.sentence ?? "";
   dialog.showModal();
   document.querySelector("#word-input").focus();
 }
@@ -284,29 +266,64 @@ wordList.addEventListener("click", (event) => {
   }
 });
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  formError.hidden = true;
+
   const id = document.querySelector("#word-id").value;
   const word = document.querySelector("#word-input").value.trim();
-  const definitions = splitDefinitions(document.querySelector("#definitions-input").value);
+  const definition = document.querySelector("#definition-input").value.trim();
+  const sentence = document.querySelector("#sentence-input").value.trim();
+  const imageFile = document.querySelector("#image-input").files[0];
 
-  if (!word || !definitions.length) return;
+  if (!word || !definition || !sentence) {
+    showError("Completează cuvântul, explicația și propoziția.");
+    return;
+  }
+
+  if (imageFile && (!imageFile.type.startsWith("image/") || imageFile.size > MAX_IMAGE_SIZE)) {
+    showError("Alege o imagine validă, de cel mult 250 KB.");
+    return;
+  }
+
+  const existingEntry = words.find((entry) => entry.id === id);
+  let image = existingEntry?.image ?? null;
+  if (imageFile) {
+    try {
+      image = await readImage(imageFile);
+    } catch (error) {
+      console.error(error);
+      showError("Imaginea nu a putut fi citită. Încearcă alt fișier.");
+      return;
+    }
+  }
 
   const newEntry = {
     id: id || `${Date.now()}-${normalize(word).replace(/[^a-z0-9]+/g, "-")}`,
     word,
-    definitions,
-    synonyms: splitList(document.querySelector("#synonyms-input").value),
-    antonyms: splitList(document.querySelector("#antonyms-input").value),
+    partOfSpeech: document.querySelector("#part-of-speech-input").value.trim(),
+    definition,
+    synonym: document.querySelector("#synonym-input").value.trim(),
+    antonym: document.querySelector("#antonym-input").value.trim(),
+    family: document.querySelector("#family-input").value.trim(),
+    sentence,
+    illustration: existingEntry?.illustration ?? "📖",
+    image,
   };
 
-  if (id) {
-    words = words.map((entry) => (entry.id === id ? newEntry : entry));
-  } else {
-    words.push(newEntry);
+  const updatedWords = id
+    ? words.map((entry) => (entry.id === id ? newEntry : entry))
+    : [...words, newEntry];
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedWords));
+  } catch (error) {
+    console.error(error);
+    showError("Nu s-a putut salva. Încearcă o imagine mai mică sau eliberează spațiu în browser.");
+    return;
   }
 
-  saveWords();
+  words = updatedWords;
   closeDialog();
   render();
 });
