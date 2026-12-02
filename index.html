@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4eddf" />
+    <title>Dicționarul Școlii</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Dicționarul Școlii - prima pagină">
+          <span class="brand-mark">DȘ</span>
+          <span>Dicționarul Școlii</span>
+        </a>
+        <button class="primary-button" id="open-add-button" type="button">
+          <span aria-hidden="true">＋</span>
+          Adaugă cuvânt
+        </button>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Limba română</p>
+        <h1>Descoperă sensurile<br />fiecărui cuvânt.</h1>
+        <div class="search-box">
+          <label class="search-icon" for="search-input" aria-hidden="true">⌕</label>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            placeholder="Caută un cuvânt..."
+          />
+        </div>
+      </section>
+
+      <section class="dictionary-layout">
+        <div class="book" id="book">
+          <div class="book-page" id="word-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="word-dialog" id="word-dialog">
+      <form id="word-form" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Intrare nouă</p>
+            <h2 id="dialog-title">Adaugă cuvânt</h2>
+          </div>
+          <button class="icon-button" id="close-dialog-button" type="button" aria-label="Închide">×</button>
+        </div>
+
+        <input id="word-id" type="hidden" />
+
+        <label class="field">
+          <span>Cuvânt</span>
+          <input id="word-input" name="word" required maxlength="80" placeholder="De exemplu: dor" />
+        </label>
+
+        <label class="field">
+          <span>Explicații <small>separate prin punct și virgulă</small></span>
+          <textarea id="definitions-input" name="definitions" required rows="4" placeholder="Sensul cuvântului; un al doilea sens"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Sinonime <small>separate prin virgulă</small></span>
+            <input id="synonyms-input" name="synonyms" placeholder="lipsă, setea" />
+          </label>
+          <label class="field">
+            <span>Antonime <small>separate prin virgulă</small></span>
+            <input id="antonyms-input" name="antonyms" placeholder="prezență, împlinire" />
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-button" type="button">Anulează</button>
+          <button class="primary-button" type="submit">Salvează cuvântul</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
