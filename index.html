@@ -59,20 +59,43 @@
         </label>
 
         <label class="field">
-          <span>Explicații <small>separate prin punct și virgulă</small></span>
-          <textarea id="definitions-input" name="definitions" required rows="4" placeholder="Sensul cuvântului; un al doilea sens"></textarea>
+          <span>Parte de vorbire</span>
+          <input id="part-of-speech-input" name="partOfSpeech" required placeholder="substantiv, adjectiv, verb..." />
+        </label>
+
+        <label class="field">
+          <span>Explică sensul cuvântului</span>
+          <textarea id="definition-input" name="definition" required rows="3" placeholder="Scrie explicația cu cuvintele tale"></textarea>
         </label>
 
         <div class="field-row">
           <label class="field">
-            <span>Sinonime <small>separate prin virgulă</small></span>
-            <input id="synonyms-input" name="synonyms" placeholder="lipsă, setea" />
+            <span>Sinonim</span>
+            <input id="synonym-input" name="synonym" placeholder="un cuvânt asemănător" />
           </label>
           <label class="field">
-            <span>Antonime <small>separate prin virgulă</small></span>
-            <input id="antonyms-input" name="antonyms" placeholder="prezență, împlinire" />
+            <span>Antonim</span>
+            <input id="antonym-input" name="antonym" placeholder="un cuvânt cu sens opus" />
           </label>
         </div>
+
+        <label class="field">
+          <span>Cuvânt din familia lexicală</span>
+          <input id="family-input" name="family" placeholder="dacă este posibil" />
+        </label>
+
+        <label class="field">
+          <span>Propoziție proprie</span>
+          <textarea id="sentence-input" name="sentence" required rows="2" placeholder="Folosește cuvântul într-o propoziție"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Desen sau imagine sugestivă <small>opțională, maximum 250 KB</small></span>
+          <input id="image-input" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <small class="image-note">Imaginea încărcată se salvează doar în acest browser; ca să o vadă toată lumea, trebuie publicată de proprietarul site-ului.</small>
+        </label>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
 
         <div class="dialog-actions">
           <button class="secondary-button" id="cancel-button" type="button">Anulează</button>
