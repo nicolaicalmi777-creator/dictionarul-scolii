@@ -147,27 +147,14 @@ textarea {
 }
 
 .book {
-  background: var(--page);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  box-shadow:
-    0 18px 45px rgba(74, 63, 43, 0.10),
-    inset 10px 0 18px rgba(125, 103, 65, 0.03);
-  min-height: 420px;
+  min-height: 200px;
   position: relative;
 }
 
-.book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  width: 1px;
-  background: linear-gradient(transparent, rgba(171, 155, 124, 0.14), transparent);
-  pointer-events: none;
-}
-
 .book-page {
-  padding: 44px 56px 56px;
+  display: grid;
+  gap: 30px;
+  padding: 10px 8px 40px;
 }
 
 .empty-state {
@@ -186,50 +173,158 @@ textarea {
 }
 
 .word-entry {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 34px;
-  padding: 24px 0;
-  border-bottom: 1px solid rgba(155, 111, 50, 0.16);
   position: relative;
+  min-height: 380px;
+  padding: 30px 32px 128px 82px;
+  overflow: visible;
+  border: 1px solid #e1dfd5;
+  border-radius: 14px;
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(110, 169, 214, 0.22) 32px,
+    transparent 33px
+  );
+  box-shadow: 0 12px 28px rgba(53, 48, 37, 0.13);
 }
 
-.word-entry:first-child {
-  padding-top: 0;
+.word-entry::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 18px;
+  width: 28px;
+  background:
+    radial-gradient(ellipse at center, transparent 0 6px, #aeb5ba 6.5px 8px, transparent 8.5px)
+    center top / 28px 32px repeat-y;
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.15));
 }
 
-.word-entry:last-child {
-  border-bottom: 0;
+.word-entry::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62px;
+  width: 1px;
+  background: rgba(224, 116, 125, 0.55);
+  pointer-events: none;
+}
+
+.word-heading {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 28px;
 }
 
 .word-heading h2 {
+  position: relative;
+  isolation: isolate;
   margin: 0;
-  font-size: 34px;
-  line-height: 1;
+  padding: 13px 35px;
+  border: 2px solid #a9c8e8;
+  border-radius: 46% 43% 48% 42% / 57% 51% 49% 45%;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(132, 174, 216, 0.13);
   color: var(--ink);
-  font-style: italic;
+  font-size: 32px;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
-.word-heading span {
+.word-heading h2::before,
+.word-heading h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #a9c8e8;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.word-heading h2::before {
+  top: -12px;
+  left: 20%;
+}
+
+.word-heading h2::after {
+  right: 18%;
+  bottom: -11px;
+}
+
+.word-fields {
+  display: grid;
+  gap: 13px;
+  max-width: 760px;
+}
+
+.entry-field {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  min-height: 30px;
+  line-height: 1.55;
+}
+
+.field-label {
   display: inline-block;
-  margin-top: 10px;
-  color: var(--muted);
+  flex: 0 0 auto;
+  padding: 3px 11px;
+  border-radius: 999px;
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+
+.label-blue {
+  background: #dcedff;
+  color: #295a86;
+}
+
+.label-pink {
+  background: #ffe0e8;
+  color: #8b4055;
+}
+
+.label-yellow {
+  background: #fff0b8;
+  color: #795b15;
+}
+
+.label-green {
+  background: #dff2d9;
+  color: #3d6840;
+}
+
+.label-purple {
+  background: #eadfff;
+  color: #634690;
+}
+
+.sentence-field {
+  font-style: italic;
 }
 
 .illustration {
+  position: absolute;
+  right: 28px;
+  bottom: 20px;
   display: grid;
   place-items: center;
-  width: 140px;
-  height: 116px;
-  margin-top: 18px;
-  border: 1px solid rgba(155, 111, 50, 0.18);
-  border-radius: 5px;
-  background: linear-gradient(145deg, #f8f2e5, #fffdf7);
-  font-size: 58px;
+  width: 120px;
+  height: 94px;
+  margin: 0;
+  border: 1px dashed rgba(155, 111, 50, 0.42);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.9);
+  font-size: 54px;
 }
 
 .illustration img {
@@ -237,73 +332,6 @@ textarea {
   height: 100%;
   object-fit: cover;
   border-radius: inherit;
-}
-
-.word-details {
-  padding-right: 64px;
-}
-
-.definition,
-.example {
-  margin: 0;
-  line-height: 1.65;
-}
-
-.definition > strong,
-.example > strong {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--gold);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-.example {
-  margin-top: 16px;
-  font-style: italic;
-}
-
-.definitions {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: meanings;
-}
-
-.definitions li {
-  counter-increment: meanings;
-  line-height: 1.65;
-  margin: 0 0 8px;
-}
-
-.definitions li::before {
-  content: counter(meanings) ".";
-  color: var(--gold);
-  margin-right: 10px;
-  font-weight: 700;
-}
-
-.relations {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 26px;
-  margin-top: 16px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.relations strong {
-  display: block;
-  color: var(--green);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-right: 6px;
-}
-
-.relations .antonyms strong {
-  color: var(--red);
 }
 
 .image-note {
@@ -321,8 +349,8 @@ textarea {
 
 .word-actions {
   position: absolute;
-  right: 0;
-  top: 28px;
+  right: 20px;
+  top: 16px;
   display: flex;
   gap: 4px;
   opacity: 0;
@@ -456,35 +484,31 @@ textarea {
   }
 
   .book-page {
-    padding: 28px 24px;
+    padding: 8px 0 28px;
   }
 
   .word-entry {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .word-visual {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
+    min-height: 420px;
+    padding: 28px 18px 118px 66px;
   }
 
   .illustration {
-    flex: 0 0 88px;
-    width: 88px;
-    height: 76px;
-    margin: 0 42px 0 0;
+    right: 16px;
+    bottom: 16px;
+    width: 92px;
+    height: 74px;
     font-size: 40px;
   }
 
-  .word-details {
-    padding-right: 0;
+  .word-heading h2 {
+    font-size: 26px;
+    padding: 12px 25px;
   }
 
   .word-actions {
-    top: 20px;
+    top: 8px;
+    right: 8px;
+    opacity: 1;
   }
 
   .field-row {
