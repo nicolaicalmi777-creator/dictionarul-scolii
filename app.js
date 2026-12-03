@@ -244,7 +244,6 @@ function renderEntry(entry) {
         <button class="icon-button edit-button" type="button" aria-label="Editează ${escapeHtml(entry.word)}" title="Editează">✎</button>
         <button class="icon-button delete-button" type="button" aria-label="Șterge ${escapeHtml(entry.word)}" title="Șterge">×</button>
       </div>
-      <small class="page-credit">Dezvoltat de Nicolai Calmîș</small>
     </article>
   `;
 }
