@@ -36,7 +36,7 @@ textarea {
 }
 
 .topbar {
-  height: 78px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -88,11 +88,11 @@ textarea {
 
 .hero {
   text-align: center;
-  padding: 68px 20px 48px;
+  padding: 8px 20px;
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.18em;
@@ -101,16 +101,16 @@ textarea {
 }
 
 .hero h1 {
-  margin: 0 auto 32px;
-  font-size: clamp(38px, 6vw, 66px);
-  line-height: 1.03;
+  margin: 0 auto 8px;
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 0.98;
   font-weight: 500;
   letter-spacing: -0.03em;
 }
 
 .search-box {
   width: min(620px, 100%);
-  height: 58px;
+  height: 42px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -143,40 +143,27 @@ textarea {
 
 .dictionary-layout {
   display: block;
-  padding: 12px 24px 60px;
+  padding: 8px 24px 20px;
 }
 
-.book {
-  min-height: 200px;
+.flipbook {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.flipbook-stage {
   position: relative;
+  height: clamp(340px, calc(100vh - 350px), 540px);
+  min-height: 340px;
+  perspective: 2000px;
+  transform-style: preserve-3d;
 }
 
-.book-page {
-  display: grid;
-  gap: 30px;
-  padding: 10px 8px 40px;
-}
-
-.empty-state {
-  min-height: 320px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  color: var(--muted);
-}
-
-.empty-state strong {
-  display: block;
-  color: var(--ink);
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.word-entry {
-  position: relative;
-  min-height: 380px;
-  padding: 30px 32px 128px 82px;
-  overflow: visible;
+.page-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   border: 1px solid #e1dfd5;
   border-radius: 14px;
   background-color: #fff;
@@ -188,11 +175,14 @@ textarea {
     transparent 33px
   );
   box-shadow: 0 12px 28px rgba(53, 48, 37, 0.13);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
 }
 
-.word-entry::before {
+.page-face::before {
   content: "";
   position: absolute;
+  z-index: 1;
   top: 16px;
   bottom: 16px;
   left: 18px;
@@ -201,11 +191,13 @@ textarea {
     radial-gradient(ellipse at center, transparent 0 6px, #aeb5ba 6.5px 8px, transparent 8.5px)
     center top / 28px 32px repeat-y;
   filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.15));
+  pointer-events: none;
 }
 
-.word-entry::after {
+.page-face::after {
   content: "";
   position: absolute;
+  z-index: 1;
   top: 0;
   bottom: 0;
   left: 62px;
@@ -214,23 +206,74 @@ textarea {
   pointer-events: none;
 }
 
+.page-underlay {
+  z-index: 0;
+  transform: translate(9px, 9px);
+}
+
+.flip-page {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: rotateY(var(--flip-angle, 0deg));
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.flip-page.turn-previous {
+  transform-origin: right center;
+}
+
+.flip-page.is-turning {
+  transition: transform 680ms cubic-bezier(0.22, 0.72, 0.2, 1);
+}
+
+.flip-page.is-dragging {
+  transition: none;
+}
+
+.page-front,
+.page-back {
+  display: block;
+}
+
+.page-front {
+  transform: rotateY(0deg) translateZ(0.1px);
+}
+
+.page-back {
+  transform: rotateY(180deg) translateZ(0.1px);
+}
+
+.page-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 28px 30px 24px 82px;
+}
+
+.word-entry {
+  position: relative;
+  height: 100%;
+}
+
 .word-heading {
   display: flex;
   justify-content: center;
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
 }
 
 .word-heading h2 {
   position: relative;
   isolation: isolate;
   margin: 0;
-  padding: 13px 35px;
+  padding: 10px 35px;
   border: 2px solid #a9c8e8;
   border-radius: 46% 43% 48% 42% / 57% 51% 49% 45%;
   background: #fff;
   box-shadow: 0 3px 0 rgba(132, 174, 216, 0.13);
   color: var(--ink);
-  font-size: 32px;
+  font-size: 30px;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -240,8 +283,8 @@ textarea {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border: 2px solid #a9c8e8;
   border-radius: 50%;
   background: #fff;
@@ -259,18 +302,18 @@ textarea {
 
 .word-fields {
   display: grid;
-  gap: 13px;
-  max-width: 760px;
+  gap: 9px;
+  max-width: calc(100% - 155px);
 }
 
 .entry-field {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
   margin: 0;
-  min-height: 30px;
-  line-height: 1.55;
+  min-height: 29px;
+  line-height: 1.45;
 }
 
 .field-label {
@@ -314,8 +357,8 @@ textarea {
 
 .illustration {
   position: absolute;
+  top: 116px;
   right: 28px;
-  bottom: 20px;
   display: grid;
   place-items: center;
   width: 120px;
@@ -334,11 +377,86 @@ textarea {
   border-radius: inherit;
 }
 
-.image-note {
+.page-curl-handle {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  border: 0;
+  border-bottom-right-radius: 14px;
+  background: linear-gradient(135deg, transparent 48%, rgba(177, 166, 142, 0.48) 49%, #fffdf7 67%, #d7d0c0 100%);
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.page-curl-handle::after {
+  content: "↙";
+  position: absolute;
+  right: 13px;
+  bottom: 10px;
+  color: #8a7959;
+  font-size: 18px;
+}
+
+.page-curl-handle:active {
+  cursor: grabbing;
+}
+
+.page-curl-handle:disabled {
+  visibility: hidden;
+}
+
+.page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.page-button {
+  min-width: 120px;
+  padding: 9px 14px;
+}
+
+.page-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.page-count {
+  min-width: 54px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flip-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.empty-state {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state strong {
   display: block;
-  margin-top: 8px;
-  line-height: 1.4;
-  font-weight: 400;
+  color: var(--ink);
+  font-size: 24px;
+  margin-bottom: 8px;
 }
 
 .form-error {
@@ -350,7 +468,7 @@ textarea {
 .word-actions {
   position: absolute;
   right: 20px;
-  top: 16px;
+  top: 2px;
   display: flex;
   gap: 4px;
   opacity: 0;
@@ -460,7 +578,7 @@ textarea {
 
 @media (max-width: 760px) {
   .topbar {
-    height: 68px;
+    height: 64px;
   }
 
   .brand {
@@ -472,43 +590,98 @@ textarea {
   }
 
   .hero {
-    padding-top: 48px;
+    padding: 8px 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1;
   }
 
   .dictionary-layout {
-    display: block;
+    padding: 6px 12px 14px;
   }
 
-  .book::before {
-    display: none;
+  .flipbook-stage {
+    height: clamp(340px, calc(100vh - 315px), 500px);
+    min-height: 340px;
   }
 
-  .book-page {
-    padding: 8px 0 28px;
+  .page-content {
+    padding: 22px 14px 18px 58px;
   }
 
   .word-entry {
-    min-height: 420px;
-    padding: 28px 18px 118px 66px;
+    height: 100%;
+  }
+
+  .page-face::before {
+    left: 12px;
+    width: 22px;
+    background-size: 22px 30px;
+  }
+
+  .page-face::after {
+    left: 46px;
+  }
+
+  .word-heading {
+    margin-bottom: 16px;
+  }
+
+  .word-fields {
+    max-width: calc(100% - 78px);
+    gap: 7px;
+  }
+
+  .entry-field {
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .field-label {
+    padding: 3px 8px;
+    font-size: 10px;
   }
 
   .illustration {
+    top: 104px;
     right: 16px;
-    bottom: 16px;
-    width: 92px;
-    height: 74px;
-    font-size: 40px;
+    width: 68px;
+    height: 62px;
+    font-size: 32px;
   }
 
   .word-heading h2 {
-    font-size: 26px;
-    padding: 12px 25px;
+    font-size: 24px;
+    padding: 10px 22px;
   }
 
   .word-actions {
     top: 8px;
     right: 8px;
     opacity: 1;
+  }
+
+  .page-curl-handle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .page-controls {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .page-button {
+    min-width: 98px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .flip-hint {
+    font-size: 11px;
   }
 
   .field-row {
