@@ -246,13 +246,12 @@ textarea {
   height: 100%;
 }
 
-.page-credit {
-  margin-top: auto;
+.site-credit {
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 12px;
   font-style: italic;
-  line-height: 1;
-  white-space: nowrap;
+  text-align: center;
 }
 
 .word-heading {
@@ -609,8 +608,8 @@ textarea {
     height: 100%;
   }
 
-  .page-credit {
-    font-size: 10px;
+  .site-credit {
+    font-size: 11px;
   }
 
   .page-face::before {
