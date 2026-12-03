@@ -175,7 +175,14 @@ textarea {
   left: 18px;
   width: 28px;
   background:
-    radial-gradient(ellipse at center, transparent 0 6px, #aeb5ba 6.5px 8px, transparent 8.5px)
+    radial-gradient(
+      ellipse at center,
+      transparent 0 5px,
+      #687378 5.5px 6.5px,
+      #e0e5e7 7px 8px,
+      #788287 8.5px 9.5px,
+      transparent 10px
+    )
     center top / 28px 32px repeat-y;
   filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.15));
   pointer-events: none;
@@ -300,7 +307,7 @@ textarea {
 .word-fields {
   display: grid;
   gap: 9px;
-  max-width: calc(100% - 155px);
+  max-width: calc(100% - 175px);
 }
 
 .entry-field {
@@ -354,17 +361,17 @@ textarea {
 
 .illustration {
   position: absolute;
-  top: 116px;
+  top: 148px;
   right: 28px;
   display: grid;
   place-items: center;
-  width: 120px;
-  height: 94px;
+  width: 140px;
+  height: 110px;
   margin: 0;
   border: 1px dashed rgba(155, 111, 50, 0.42);
   border-radius: 8px;
   background: rgba(255, 253, 247, 0.9);
-  font-size: 54px;
+  font-size: 60px;
 }
 
 .illustration img {
@@ -627,7 +634,7 @@ textarea {
   }
 
   .word-fields {
-    max-width: calc(100% - 78px);
+    max-width: calc(100% - 102px);
     gap: 7px;
   }
 
@@ -643,11 +650,11 @@ textarea {
   }
 
   .illustration {
-    top: 104px;
+    top: 156px;
     right: 16px;
-    width: 68px;
-    height: 62px;
-    font-size: 32px;
+    width: 80px;
+    height: 74px;
+    font-size: 36px;
   }
 
   .word-heading h2 {
