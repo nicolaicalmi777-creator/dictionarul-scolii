@@ -261,9 +261,9 @@ function render() {
   if (!visible.length) pageIndex = 0;
 
   setFaceContent(pageFront, visible[pageIndex], true);
-  setFaceContent(pageBack, visible[pageIndex + 1]);
-  pageUnderlay.innerHTML = visible[pageIndex + 2]
-    ? `<div class="page-content">${renderEntry(visible[pageIndex + 2])}</div>`
+  setFaceContent(pageBack, null);
+  pageUnderlay.innerHTML = visible[pageIndex + 1]
+    ? `<div class="page-content">${renderEntry(visible[pageIndex + 1])}</div>`
     : "";
 
   pageCount.textContent = visible.length ? `${pageIndex + 1} / ${visible.length}` : "0 / 0";
@@ -275,9 +275,9 @@ function render() {
 function prepareTurn(direction) {
   const visible = getVisibleWords();
   const nextIndex = pageIndex + direction;
-  setFaceContent(pageBack, visible[nextIndex]);
-  pageUnderlay.innerHTML = visible[nextIndex + direction]
-    ? `<div class="page-content">${renderEntry(visible[nextIndex + direction])}</div>`
+  setFaceContent(pageBack, null);
+  pageUnderlay.innerHTML = visible[nextIndex]
+    ? `<div class="page-content">${renderEntry(visible[nextIndex])}</div>`
     : "";
 }
 
