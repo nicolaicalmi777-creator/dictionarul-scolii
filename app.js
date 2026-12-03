@@ -115,8 +115,19 @@ const seedWords = [
 ];
 
 let words = loadWords();
+let pageIndex = 0;
+let isTurning = false;
+let dragState = null;
 
-const wordList = document.querySelector("#word-list");
+const flipbookStage = document.querySelector("#flipbook-stage");
+const flipPage = document.querySelector("#flip-page");
+const pageFront = document.querySelector("#page-front");
+const pageBack = document.querySelector("#page-back");
+const pageUnderlay = document.querySelector("#page-underlay");
+const pageCurlHandle = document.querySelector("#page-curl-handle");
+const pageCount = document.querySelector("#page-count");
+const previousPageButton = document.querySelector("#previous-page");
+const nextPageButton = document.querySelector("#next-page");
 const searchInput = document.querySelector("#search-input");
 const dialog = document.querySelector("#word-dialog");
 const form = document.querySelector("#word-form");
@@ -162,10 +173,10 @@ function showError(message) {
   formError.hidden = false;
 }
 
-function render() {
+function getVisibleWords() {
   const query = normalize(searchInput.value.trim());
 
-  const visible = words
+  return words
     .filter((entry) => {
       if (!query) return true;
 
@@ -181,18 +192,19 @@ function render() {
       return searchable.includes(query);
     })
     .sort((a, b) => normalize(a.word).localeCompare(normalize(b.word), "ro"));
+}
 
-  if (!visible.length) {
-    wordList.innerHTML = `
+function renderEntry(entry) {
+  if (!entry) {
+    return `
       <div class="empty-state">
         <strong>Niciun cuvânt găsit</strong>
         <span>Adaugă o intrare nouă sau modifică căutarea.</span>
       </div>
     `;
-    return;
   }
 
-  wordList.innerHTML = visible.map((entry) => `
+  return `
     <article class="word-entry" data-id="${escapeHtml(entry.id)}">
       <header class="word-heading">
         <h2>${escapeHtml(entry.word)}</h2>
@@ -233,7 +245,78 @@ function render() {
         <button class="icon-button delete-button" type="button" aria-label="Șterge ${escapeHtml(entry.word)}" title="Șterge">×</button>
       </div>
     </article>
-  `).join("");
+  `;
+}
+
+function setFaceContent(face, entry, interactive = false) {
+  face.innerHTML = entry
+    ? `<div class="page-content">${renderEntry(entry)}</div>`
+    : "";
+  face.setAttribute("aria-hidden", interactive ? "false" : "true");
+}
+
+function render() {
+  const visible = getVisibleWords();
+  pageIndex = Math.max(0, Math.min(pageIndex, visible.length - 1));
+  if (!visible.length) pageIndex = 0;
+
+  setFaceContent(pageFront, visible[pageIndex], true);
+  setFaceContent(pageBack, visible[pageIndex + 1]);
+  pageUnderlay.innerHTML = visible[pageIndex + 2]
+    ? `<div class="page-content">${renderEntry(visible[pageIndex + 2])}</div>`
+    : "";
+
+  pageCount.textContent = visible.length ? `${pageIndex + 1} / ${visible.length}` : "0 / 0";
+  previousPageButton.disabled = pageIndex <= 0;
+  nextPageButton.disabled = pageIndex >= visible.length - 1;
+  pageCurlHandle.disabled = pageIndex >= visible.length - 1;
+}
+
+function prepareTurn(direction) {
+  const visible = getVisibleWords();
+  const nextIndex = pageIndex + direction;
+  setFaceContent(pageBack, visible[nextIndex]);
+  pageUnderlay.innerHTML = visible[nextIndex + direction]
+    ? `<div class="page-content">${renderEntry(visible[nextIndex + direction])}</div>`
+    : "";
+}
+
+function finishTurn(direction) {
+  pageIndex += direction;
+  isTurning = false;
+  flipPage.classList.remove("turn-next", "turn-previous", "is-turning", "is-dragging");
+  flipPage.style.removeProperty("--flip-angle");
+  render();
+}
+
+function startPageTurn(direction, startingAngle = 0) {
+  const visible = getVisibleWords();
+  if (isTurning || pageIndex + direction < 0 || pageIndex + direction >= visible.length) return;
+
+  isTurning = true;
+  prepareTurn(direction);
+  flipPage.classList.remove("turn-next", "turn-previous", "is-dragging");
+  flipPage.classList.add(direction > 0 ? "turn-next" : "turn-previous", "is-turning");
+  flipPage.style.setProperty("--flip-angle", `${startingAngle}deg`);
+
+  requestAnimationFrame(() => {
+    flipPage.style.setProperty("--flip-angle", `${direction > 0 ? -180 : 180}deg`);
+  });
+  window.setTimeout(() => finishTurn(direction), 720);
+}
+
+function returnDraggedPage(angle) {
+  isTurning = true;
+  flipPage.classList.remove("is-dragging");
+  flipPage.classList.add("is-turning");
+  flipPage.style.setProperty("--flip-angle", `${-angle}deg`);
+  requestAnimationFrame(() => flipPage.style.setProperty("--flip-angle", "0deg"));
+  window.setTimeout(() => {
+    isTurning = false;
+    flipPage.classList.remove("turn-next", "is-turning");
+    flipPage.style.removeProperty("--flip-angle");
+    render();
+  }, 720);
 }
 
 function openDialog(entry = null) {
@@ -259,9 +342,23 @@ function closeDialog() {
 document.querySelector("#open-add-button").addEventListener("click", () => openDialog());
 document.querySelector("#close-dialog-button").addEventListener("click", closeDialog);
 document.querySelector("#cancel-button").addEventListener("click", closeDialog);
-searchInput.addEventListener("input", render);
+searchInput.addEventListener("input", () => {
+  pageIndex = 0;
+  render();
+});
+previousPageButton.addEventListener("click", () => startPageTurn(-1));
+nextPageButton.addEventListener("click", () => startPageTurn(1));
+flipbookStage.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    startPageTurn(1);
+  } else if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    startPageTurn(-1);
+  }
+});
 
-wordList.addEventListener("click", (event) => {
+pageFront.addEventListener("click", (event) => {
   const entryElement = event.target.closest(".word-entry");
   if (!entryElement) return;
   const entry = words.find((item) => item.id === entryElement.dataset.id);
@@ -278,6 +375,52 @@ wordList.addEventListener("click", (event) => {
       render();
     }
   }
+});
+
+pageCurlHandle.addEventListener("pointerdown", (event) => {
+  const visible = getVisibleWords();
+  if (isTurning || pageIndex >= visible.length - 1) return;
+
+  event.preventDefault();
+  prepareTurn(1);
+  dragState = {
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    width: flipbookStage.getBoundingClientRect().width,
+    angle: 0,
+  };
+  flipPage.classList.remove("turn-previous", "is-turning");
+  flipPage.classList.add("turn-next", "is-dragging");
+  flipPage.style.setProperty("--flip-angle", "0deg");
+  pageCurlHandle.setPointerCapture(event.pointerId);
+});
+
+pageCurlHandle.addEventListener("pointermove", (event) => {
+  if (!dragState || dragState.pointerId !== event.pointerId) return;
+  const distance = Math.max(0, dragState.startX - event.clientX);
+  dragState.angle = Math.min(155, (distance / (dragState.width * 0.82)) * 180);
+  flipPage.style.setProperty("--flip-angle", `${-dragState.angle}deg`);
+});
+
+function endPageDrag(event) {
+  if (!dragState || dragState.pointerId !== event.pointerId) return;
+  const { angle } = dragState;
+  dragState = null;
+  if (pageCurlHandle.hasPointerCapture(event.pointerId)) {
+    pageCurlHandle.releasePointerCapture(event.pointerId);
+  }
+
+  if (angle >= 24) {
+    startPageTurn(1, angle);
+  } else {
+    returnDraggedPage(angle);
+  }
+}
+
+pageCurlHandle.addEventListener("pointerup", endPageDrag);
+pageCurlHandle.addEventListener("pointercancel", endPageDrag);
+pageCurlHandle.addEventListener("click", (event) => {
+  if (event.detail === 0) startPageTurn(1);
 });
 
 form.addEventListener("submit", async (event) => {
