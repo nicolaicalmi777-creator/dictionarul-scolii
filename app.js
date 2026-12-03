@@ -194,29 +194,43 @@ function render() {
 
   wordList.innerHTML = visible.map((entry) => `
     <article class="word-entry" data-id="${escapeHtml(entry.id)}">
-      <div class="word-visual">
-        <header class="word-heading">
-          <h2>${escapeHtml(entry.word)}</h2>
+      <header class="word-heading">
+        <h2>${escapeHtml(entry.word)}</h2>
+      </header>
+      <div class="word-fields">
+        <p class="entry-field">
+          <strong class="field-label label-blue">Partea de vorbire</strong>
           <span>${escapeHtml(entry.partOfSpeech)}</span>
-        </header>
-        <div class="illustration" aria-label="Imagine sugestivă pentru ${escapeHtml(entry.word)}">
-          ${entry.image
-            ? `<img src="${escapeHtml(entry.image)}" alt="Imagine sugestivă pentru ${escapeHtml(entry.word)}" />`
-            : `<span aria-hidden="true">${escapeHtml(entry.illustration || "📖")}</span>`}
-        </div>
+        </p>
+        <p class="entry-field">
+          <strong class="field-label label-pink">Sensul</strong>
+          <span>${escapeHtml(entry.definition)}</span>
+        </p>
+        <p class="entry-field">
+          <strong class="field-label label-yellow">Sinonim</strong>
+          <span>${escapeHtml(entry.synonym || "—")}</span>
+        </p>
+        <p class="entry-field">
+          <strong class="field-label label-green">Antonim</strong>
+          <span>${escapeHtml(entry.antonym || "—")}</span>
+        </p>
+        <p class="entry-field">
+          <strong class="field-label label-purple">Familia lexicală</strong>
+          <span>${escapeHtml(entry.family || "Nu este cunoscut")}</span>
+        </p>
+        <p class="entry-field sentence-field">
+          <strong class="field-label label-blue">Propoziție</strong>
+          <span>„${escapeHtml(entry.sentence)}”</span>
+        </p>
       </div>
-      <div class="word-details">
-        <p class="definition"><strong>Sens</strong>${escapeHtml(entry.definition)}</p>
-        <div class="relations">
-          <span><strong>Sinonim</strong>${escapeHtml(entry.synonym || "—")}</span>
-          <span class="antonyms"><strong>Antonim</strong>${escapeHtml(entry.antonym || "—")}</span>
-          <span><strong>Familie lexicală</strong>${escapeHtml(entry.family || "Nu este cunoscut")}</span>
-        </div>
-        <p class="example"><strong>Propoziție</strong><span>„${escapeHtml(entry.sentence)}”</span></p>
-        <div class="word-actions">
-          <button class="icon-button edit-button" type="button" aria-label="Editează ${escapeHtml(entry.word)}" title="Editează">✎</button>
-          <button class="icon-button delete-button" type="button" aria-label="Șterge ${escapeHtml(entry.word)}" title="Șterge">×</button>
-        </div>
+      <figure class="illustration" aria-label="Imagine sugestivă pentru ${escapeHtml(entry.word)}">
+        ${entry.image
+          ? `<img src="${escapeHtml(entry.image)}" alt="Imagine sugestivă pentru ${escapeHtml(entry.word)}" />`
+          : `<span aria-hidden="true">${escapeHtml(entry.illustration || "📖")}</span>`}
+      </figure>
+      <div class="word-actions">
+        <button class="icon-button edit-button" type="button" aria-label="Editează ${escapeHtml(entry.word)}" title="Editează">✎</button>
+        <button class="icon-button delete-button" type="button" aria-label="Șterge ${escapeHtml(entry.word)}" title="Șterge">×</button>
       </div>
     </article>
   `).join("");
