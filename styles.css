@@ -382,6 +382,7 @@ textarea {
   z-index: 3;
   right: 0;
   bottom: 0;
+  transform: translateZ(1px);
   width: 82px;
   height: 82px;
   padding: 0;
