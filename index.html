@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f4eddf" />
     <title>Dicționarul Școlii</title>
-    <link rel="stylesheet" href="./styles.css?v=notebook-20261203" />
+    <link rel="stylesheet" href="./styles.css?v=flipbook-20261203" />
   </head>
   <body>
     <main class="app-shell">
@@ -35,8 +35,27 @@
       </section>
 
       <section class="dictionary-layout">
-        <div class="book" id="book">
-          <div class="book-page" id="word-list" aria-live="polite"></div>
+        <div class="flipbook" id="book">
+          <div class="flipbook-stage" id="flipbook-stage" aria-label="Caietul cu definiții">
+            <div class="page-underlay page-face" id="page-underlay" aria-hidden="true"></div>
+            <div class="flip-page" id="flip-page">
+              <div class="page-face page-front" id="page-front" aria-live="polite"></div>
+              <div class="page-face page-back" id="page-back" aria-hidden="true"></div>
+              <button
+                class="page-curl-handle"
+                id="page-curl-handle"
+                type="button"
+                aria-label="Trage colțul din dreapta jos pentru pagina următoare"
+                title="Trage colțul spre stânga pentru a răsfoi"
+              ></button>
+            </div>
+          </div>
+          <nav class="page-controls" aria-label="Navigare între pagini">
+            <button class="secondary-button page-button" id="previous-page" type="button" aria-label="Pagina anterioară">← Înapoi</button>
+            <span class="page-count" id="page-count" aria-live="polite"></span>
+            <button class="secondary-button page-button" id="next-page" type="button" aria-label="Pagina următoare">Înainte →</button>
+          </nav>
+          <p class="flip-hint">Poți trage colțul din dreapta jos spre stânga pentru a răsfoi.</p>
         </div>
       </section>
     </main>
@@ -104,6 +123,6 @@
       </form>
     </dialog>
 
-    <script src="./app.js?v=notebook-20261203"></script>
+    <script src="./app.js?v=flipbook-20261203"></script>
   </body>
 </html>
