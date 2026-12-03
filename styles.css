@@ -241,7 +241,18 @@ textarea {
 
 .word-entry {
   position: relative;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+}
+
+.page-credit {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .word-heading {
@@ -596,6 +607,10 @@ textarea {
 
   .word-entry {
     height: 100%;
+  }
+
+  .page-credit {
+    font-size: 10px;
   }
 
   .page-face::before {
