@@ -1,4 +1,5 @@
-const STORAGE_KEY = "dictionar-cuvinte-v3";
+const STORAGE_KEY = "dictionar-cuvinte-v4";
+const LEGACY_STORAGE_KEY = "dictionar-cuvinte-v3";
 const MAX_IMAGE_SIZE = 250 * 1024;
 
 const seedWords = [
@@ -114,6 +115,229 @@ const seedWords = [
   },
 ];
 
+const personalWords = [
+  {
+    id: "a-zabovi",
+    word: "a zăbovi",
+    partOfSpeech: "verb",
+    definition: "A sta mai mult decât trebuie într-un loc sau a întârzi fără motiv.",
+    synonym: "a șovăi",
+    antonym: "a se grăbi",
+    family: "zăbovire",
+    sentence: "Nu trebuie să zăbovim, pentru că suntem în întârziere.",
+    illustration: "⏳",
+  },
+  {
+    id: "harnic",
+    word: "harnic",
+    partOfSpeech: "adjectiv",
+    definition: "Care muncește cu pricepere, răbdare și sârguință.",
+    synonym: "diligent",
+    antonym: "leneș",
+    family: "hărnicie",
+    sentence: "Elevul harnic își pregătește lecțiile în fiecare zi.",
+    illustration: "📚",
+  },
+  {
+    id: "a-nazui",
+    word: "a năzui",
+    partOfSpeech: "verb",
+    definition: "A dorește cu putere sau a ținti spre un scop înalt.",
+    synonym: "a aspira",
+    antonym: "a renunța",
+    family: "năzuință",
+    sentence: "El năzuiește să devină un bun inventator.",
+    illustration: "🎯",
+  },
+  {
+    id: "blajin",
+    word: "blajin",
+    partOfSpeech: "adjectiv",
+    definition: "Bun, cu sufletul lin și cu înclinație spre milă.",
+    synonym: "bun",
+    antonym: "crud",
+    family: "blândețe",
+    sentence: "Băiatul blajin i-a oferit apă unui cățeluș obosit.",
+    illustration: "🤲",
+  },
+  {
+    id: "a-iscodi",
+    word: "a iscodi",
+    partOfSpeech: "verb",
+    definition: "A găsi sau a inventa o soluție, un plan ori o idee nouă.",
+    synonym: "a inventa",
+    antonym: "a copia",
+    family: "iscodire",
+    sentence: "Copiii au iscodit un joc nou pentru pauză.",
+    illustration: "💡",
+  },
+  {
+    id: "sprintar",
+    word: "sprințar",
+    partOfSpeech: "adjectiv",
+    definition: "Agil, iute și priceput în mișcare.",
+    synonym: "agil",
+    antonym: "încet",
+    family: "sprințeneală",
+    sentence: "Pisica sprințară a sărit pe gard.",
+    illustration: "🐈",
+  },
+  {
+    id: "a-tainui",
+    word: "a tăinui",
+    partOfSpeech: "verb",
+    definition: "A păstra ceva ascuns sau a nu spune un secret.",
+    synonym: "a ascunde",
+    antonym: "a arăta",
+    family: "tăinuire",
+    sentence: "Prietenii au tăinuit surpriza până în ziua aniversării.",
+    illustration: "🤫",
+  },
+  {
+    id: "vrednic",
+    word: "vrednic",
+    partOfSpeech: "adjectiv",
+    definition: "Demn de laudă, de încredere sau de o anumită răsplată.",
+    synonym: "demn",
+    antonym: "nedemn",
+    family: "vrednicie",
+    sentence: "El este vrednic de premiul primit.",
+    illustration: "🏅",
+  },
+  {
+    id: "a-dojeni",
+    word: "a dojeni",
+    partOfSpeech: "verb",
+    definition: "A certa pe cineva cu cuvinte pentru o faptă greșită.",
+    synonym: "a certa",
+    antonym: "a lăuda",
+    family: "dojenire",
+    sentence: "Învațătoarea l-a dojenit pentru că nu și-a făcut tema.",
+    illustration: "🗣️",
+  },
+  {
+    id: "posomorat",
+    word: "posomorât",
+    partOfSpeech: "adjectiv",
+    definition: "Întunecat la față, trist sau morocănos.",
+    synonym: "morocănos",
+    antonym: "vesel",
+    family: "posomorâre",
+    sentence: "Cerul posomorât anunța o furtună.",
+    illustration: "🌧️",
+  },
+  {
+    id: "a-izbuti",
+    word: "a izbuti",
+    partOfSpeech: "verb",
+    definition: "A reuși să îndeplinești ceea ce ți-ai propus.",
+    synonym: "a reuși",
+    antonym: "a eșua",
+    family: "izbutire",
+    sentence: "După multe încercări, Mihai a izbutit să construiască avionul.",
+    illustration: "✅",
+  },
+  {
+    id: "falnic",
+    word: "falnic",
+    partOfSpeech: "adjectiv",
+    definition: "Impunător, înalt și splendid; care inspiră admirație.",
+    synonym: "impunător",
+    antonym: "neînsemnat",
+    family: "fală",
+    sentence: "Un stejar falnic se ridica în mijlocul pădurii.",
+    illustration: "🌳",
+  },
+  {
+    id: "a-deslusi",
+    word: "a desluși",
+    partOfSpeech: "verb",
+    definition: "A face un lucru clar și ușor de înțeles; a lămuri.",
+    synonym: "a clarifica",
+    antonym: "a încurca",
+    family: "deslușire",
+    sentence: "Profesorul a deslușit regula dificilă.",
+    illustration: "🔍",
+  },
+  {
+    id: "guraliv",
+    word: "guraliv",
+    partOfSpeech: "adjectiv",
+    definition: "Care vorbește mult și cu ușurință.",
+    synonym: "vorbăreț",
+    antonym: "taciturn",
+    family: "guralivitate",
+    sentence: "Vecinul guraliv ne-a povestit multe întâmplări.",
+    illustration: "🗨️",
+  },
+  {
+    id: "a-ocroti",
+    word: "a ocroti",
+    partOfSpeech: "verb",
+    definition: "A apăra pe cineva sau ceva împotriva unui pericol.",
+    synonym: "a apăra",
+    antonym: "a părăsi",
+    family: "ocrotire",
+    sentence: "Mama păsărele ocrotește puii din cuib.",
+    illustration: "🛡️",
+  },
+  {
+    id: "nemarginit",
+    word: "nemărginit",
+    partOfSpeech: "adjectiv",
+    definition: "Care nu are limite sau sfârșit; foarte întins.",
+    synonym: "infinit",
+    antonym: "mărginit",
+    family: "nemărginire",
+    sentence: "Înaintea lor se întindea un ocean nemărginit.",
+    illustration: "🌌",
+  },
+  {
+    id: "a-se-sfii",
+    word: "a se sfii",
+    partOfSpeech: "verb",
+    definition: "A se feri să faci ceva din timiditate sau rușine.",
+    synonym: "a se rușina",
+    antonym: "a se îndrăzni",
+    family: "sfială",
+    sentence: "Fetița se sfii să ceară ajutor.",
+    illustration: "🙈",
+  },
+  {
+    id: "iscusit",
+    word: "iscusit",
+    partOfSpeech: "adjectiv",
+    definition: "Foarte priceput și capabil să facă bine o muncă.",
+    synonym: "dibaci",
+    antonym: "neîndemânatic",
+    family: "iscusință",
+    sentence: "Meșterul iscusit a reparat ceasul vechi.",
+    illustration: "🛠️",
+  },
+  {
+    id: "a-rascoli",
+    word: "a răscoli",
+    partOfSpeech: "verb",
+    definition: "A zgudui, a agita sau a tulbura un lucru ori o situație.",
+    synonym: "a agita",
+    antonym: "a liniști",
+    family: "răscolire",
+    sentence: "Vântul a răscolit frunzele din grădină.",
+    illustration: "🌪️",
+  },
+  {
+    id: "staruitor",
+    word: "stăruitor",
+    partOfSpeech: "adjectiv",
+    definition: "Care continuă cu răbdare până reușește; perseverent.",
+    synonym: "perseverent",
+    antonym: "nestăruitor",
+    family: "stăruință",
+    sentence: "Elevul stăruitor a repetat exercițiul până a înțeles.",
+    illustration: "🧗",
+  },
+];
+
 let words = loadWords();
 let pageIndex = 0;
 let isTurning = false;
@@ -136,9 +360,19 @@ const formError = document.querySelector("#form-error");
 function loadWords() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(saved) ? saved : seedWords;
+    if (Array.isArray(saved)) return saved;
+
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_STORAGE_KEY));
+    const baseWords = Array.isArray(legacy) ? legacy : seedWords;
+    const existingIds = new Set(baseWords.map((entry) => entry.id));
+    const combinedWords = [
+      ...baseWords,
+      ...personalWords.filter((entry) => !existingIds.has(entry.id)),
+    ];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(combinedWords));
+    return combinedWords;
   } catch {
-    return seedWords;
+    return [...seedWords, ...personalWords];
   }
 }
 
