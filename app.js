@@ -339,7 +339,7 @@ const personalWords = [
 ];
 
 let words = loadWords();
-let pageIndex = 0;
+let pageIndex = -1;
 let isTurning = false;
 let dragState = null;
 
@@ -482,6 +482,24 @@ function renderEntry(entry) {
   `;
 }
 
+function renderCover() {
+  return `
+    <div class="cover-inner">
+      <span class="cover-mark" aria-hidden="true">D</span>
+      <h2>Mini-dicționarul personal</h2>
+      <p class="cover-subtitle">Un caiet pentru cuvinte și sensuri</p>
+      <span class="cover-rule" aria-hidden="true"></span>
+      <p class="cover-invitation">Deschide caietul</p>
+      <small>Dezvoltat de Nicolai Calmîș</small>
+    </div>
+  `;
+}
+
+function setCoverContent(face, interactive = false) {
+  face.innerHTML = `<div class="page-content cover-content">${renderCover()}</div>`;
+  face.setAttribute("aria-hidden", interactive ? "false" : "true");
+}
+
 function setFaceContent(face, entry, interactive = false) {
   face.innerHTML = entry
     ? `<div class="page-content">${renderEntry(entry)}</div>`
@@ -491,17 +509,27 @@ function setFaceContent(face, entry, interactive = false) {
 
 function render() {
   const visible = getVisibleWords();
-  pageIndex = Math.max(0, Math.min(pageIndex, visible.length - 1));
-  if (!visible.length) pageIndex = 0;
+  pageIndex = Math.max(-1, Math.min(pageIndex, visible.length - 1));
+  if (!visible.length) pageIndex = -1;
 
-  setFaceContent(pageFront, visible[pageIndex], true);
+  if (pageIndex === -1) {
+    setCoverContent(pageFront, true);
+  } else {
+    setFaceContent(pageFront, visible[pageIndex], true);
+  }
   setFaceContent(pageBack, null);
-  pageUnderlay.innerHTML = visible[pageIndex + 1]
-    ? `<div class="page-content">${renderEntry(visible[pageIndex + 1])}</div>`
+  const underlayEntry = visible[pageIndex + 1];
+  pageUnderlay.innerHTML = underlayEntry
+    ? `<div class="page-content">${renderEntry(underlayEntry)}</div>`
     : "";
 
-  pageCount.textContent = visible.length ? `${pageIndex + 1} / ${visible.length}` : "0 / 0";
-  previousPageButton.disabled = pageIndex <= 0;
+  pageCount.textContent =
+    pageIndex === -1
+      ? "Copertă"
+      : visible.length
+        ? `${pageIndex + 1} / ${visible.length}`
+        : "0 / 0";
+  previousPageButton.disabled = pageIndex <= -1;
   nextPageButton.disabled = pageIndex >= visible.length - 1;
   pageCurlHandle.disabled = pageIndex >= visible.length - 1;
 }
@@ -510,9 +538,13 @@ function prepareTurn(direction) {
   const visible = getVisibleWords();
   const nextIndex = pageIndex + direction;
   setFaceContent(pageBack, null);
-  pageUnderlay.innerHTML = visible[nextIndex]
-    ? `<div class="page-content">${renderEntry(visible[nextIndex])}</div>`
-    : "";
+  if (nextIndex === -1) {
+    setCoverContent(pageUnderlay);
+  } else {
+    pageUnderlay.innerHTML = visible[nextIndex]
+      ? `<div class="page-content">${renderEntry(visible[nextIndex])}</div>`
+      : "";
+  }
 }
 
 function finishTurn(direction) {
@@ -525,7 +557,11 @@ function finishTurn(direction) {
 
 function startPageTurn(direction, startingAngle = 0) {
   const visible = getVisibleWords();
-  if (isTurning || pageIndex + direction < 0 || pageIndex + direction >= visible.length) return;
+  if (
+    isTurning ||
+    pageIndex + direction < -1 ||
+    pageIndex + direction >= visible.length
+  ) return;
 
   isTurning = true;
   prepareTurn(direction);
