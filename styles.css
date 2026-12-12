@@ -253,6 +253,76 @@ textarea {
   height: 100%;
 }
 
+.cover-content {
+  display: grid;
+  place-items: center;
+  padding: 28px 30px 24px 82px;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(155, 111, 50, 0.10), transparent 15rem),
+    #fdfbf7;
+}
+
+.cover-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(560px, 100%);
+  text-align: center;
+}
+
+.cover-mark {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 46px;
+  font-style: italic;
+  line-height: 1;
+  box-shadow: 0 3px 12px rgba(155, 111, 50, 0.12);
+}
+
+.cover-inner h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.cover-subtitle {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  font-style: italic;
+}
+
+.cover-rule {
+  width: 92px;
+  height: 1px;
+  margin: 24px 0 18px;
+  background: var(--gold);
+}
+
+.cover-invitation {
+  margin: 0 0 24px;
+  color: var(--gold);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cover-inner small {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
 .site-credit {
   margin: 10px 0 0;
   color: var(--muted);
@@ -609,6 +679,34 @@ textarea {
 
   .page-content {
     padding: 22px 14px 18px 58px;
+  }
+
+  .cover-content {
+    padding: 22px 14px 18px 58px;
+  }
+
+  .cover-mark {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 18px;
+    font-size: 36px;
+  }
+
+  .cover-inner h2 {
+    font-size: clamp(26px, 8vw, 34px);
+  }
+
+  .cover-subtitle {
+    font-size: 14px;
+  }
+
+  .cover-rule {
+    margin: 18px 0 14px;
+  }
+
+  .cover-invitation {
+    margin-bottom: 18px;
+    font-size: 10px;
   }
 
   .word-entry {
