@@ -487,10 +487,8 @@ function renderCover() {
     <div class="cover-inner">
       <span class="cover-mark" aria-hidden="true">D</span>
       <h2>Mini-dicționarul personal</h2>
-      <p class="cover-subtitle">Un caiet pentru cuvinte și sensuri</p>
       <span class="cover-rule" aria-hidden="true"></span>
-      <p class="cover-invitation">Deschide caietul</p>
-      <small>Dezvoltat de Nicolai Calmîș</small>
+      <small>Alcătuit de Nicolai Calmîș</small>
     </div>
   `;
 }
